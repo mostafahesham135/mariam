@@ -519,6 +519,42 @@
     color:var(--ink-2);opacity:.7;
   }
 
+
+  .gallery__cap{
+    position:absolute;left:0;right:0;bottom:0;z-index:3;padding:34px 16px 14px;
+    font-family:var(--display);font-size:clamp(14px,3.9vw,16.5px);line-height:1.85;color:#fff;text-align:center;
+    background:linear-gradient(to top,rgba(28,22,20,.82),rgba(28,22,20,.45) 55%,rgba(28,22,20,0));
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .45s var(--ease),transform .45s var(--ease);
+  }
+  .gallery__cap.is-on{opacity:1;transform:none}
+
+
+  /* ===== فيونكات وشرايط ===== */
+  .vault__cover{position:relative;overflow:hidden}
+  .vault__cover::before{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:24px;margin-left:-12px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(180,112,122,.12),rgba(201,168,106,.18) 45%,rgba(180,112,122,.12));
+  }
+  .vault__cover > *{position:relative;z-index:1}
+  .vault__seal{color:var(--rose-deep)}
+  .bow{width:74px;height:auto;display:block;margin:0 auto}
+  .orn--sm{margin:clamp(18px,4vh,30px) auto}
+  .box__ribbon{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(90deg,transparent 43%,rgba(201,168,106,.35) 43%,rgba(201,168,106,.35) 57%,transparent 57%),
+      linear-gradient(180deg,transparent 58%,rgba(180,112,122,.3) 58%,rgba(180,112,122,.3) 66%,transparent 66%);
+  }
+  .box__bow{
+    position:absolute;top:12%;left:50%;transform:translateX(-50%);width:52px;color:var(--rose-deep);opacity:.9;
+  }
+  .box__bow svg{width:100%;height:auto;display:block}
+  .box__label{
+    position:absolute;left:0;right:0;bottom:14%;
+    font-family:var(--text);font-size:12.5px;letter-spacing:.06em;color:var(--ink-2);
+  }
+
   @media (min-width:760px){
     body{font-size:17px}
     .hero__names{font-size:clamp(56px,6vw,76px)}
@@ -597,7 +633,13 @@
   <section class="vault" id="album-vault">
     <button class="vault__cover reveal" id="album-cover" aria-expanded="false" aria-controls="album-body">
       <span class="vault__seal" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>
+        <svg class="bow" viewBox="0 0 120 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M58 29C47 15 25 12 21 24c-4 12 18 15 37 5"/>
+          <path d="M62 29c11-14 33-17 37-5 4 12-18 15-37 5"/>
+          <path d="M56 33c-2 8-7 13-15 17"/>
+          <path d="M64 33c2 8 7 13 15 17"/>
+          <circle cx="60" cy="29" r="4.2" fill="currentColor" stroke="none"/>
+        </svg>
       </span>
       <span class="vault__label" id="album-cover-label">—</span>
       <span class="vault__meta">
@@ -609,22 +651,23 @@
       <div class="vault__inner">
       <div class="gallery" id="album-gallery">
         <div class="gallery__stage" id="album-stage" tabindex="0" aria-label="صورنا">
-        <img class="gallery__img is-on" src="assets/photos/g2.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
-        <img class="gallery__img" src="assets/photos/g3.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
-        <img class="gallery__img" src="assets/photos/g4.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
-        <img class="gallery__img" src="assets/photos/g5.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
-        <img class="gallery__img" src="assets/photos/g6.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
-        <img class="gallery__img" src="assets/photos/g7.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
-        <img class="gallery__img" src="assets/photos/g8.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <img class="gallery__img is-on" src="assets/photos/g2.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <img class="gallery__img" src="assets/photos/g3.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <img class="gallery__img" src="assets/photos/g4.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <img class="gallery__img" src="assets/photos/g5.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <img class="gallery__img" src="assets/photos/g6.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <img class="gallery__img" src="assets/photos/g7.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <img class="gallery__img" src="assets/photos/g8.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+          <span class="gallery__cap" id="album-cap" aria-live="polite"></span>
         </div>
         <div class="gallery__thumbs" id="album-thumbs">
-          <button class="gallery__thumb is-active" type="button" aria-label="صورة 1"><img src="assets/photos/g2.jpg" alt="" loading="lazy" decoding="async"></button>
-          <button class="gallery__thumb" type="button" aria-label="صورة 2"><img src="assets/photos/g3.jpg" alt="" loading="lazy" decoding="async"></button>
-          <button class="gallery__thumb" type="button" aria-label="صورة 3"><img src="assets/photos/g4.jpg" alt="" loading="lazy" decoding="async"></button>
-          <button class="gallery__thumb" type="button" aria-label="صورة 4"><img src="assets/photos/g5.jpg" alt="" loading="lazy" decoding="async"></button>
-          <button class="gallery__thumb" type="button" aria-label="صورة 5"><img src="assets/photos/g6.jpg" alt="" loading="lazy" decoding="async"></button>
-          <button class="gallery__thumb" type="button" aria-label="صورة 6"><img src="assets/photos/g7.jpg" alt="" loading="lazy" decoding="async"></button>
-          <button class="gallery__thumb" type="button" aria-label="صورة 7"><img src="assets/photos/g8.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="gallery__thumb is-active" type="button" aria-label="صورة 1"><img src="assets/photos/g2.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="gallery__thumb" type="button" aria-label="صورة 2"><img src="assets/photos/g3.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="gallery__thumb" type="button" aria-label="صورة 3"><img src="assets/photos/g4.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="gallery__thumb" type="button" aria-label="صورة 4"><img src="assets/photos/g5.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="gallery__thumb" type="button" aria-label="صورة 5"><img src="assets/photos/g6.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="gallery__thumb" type="button" aria-label="صورة 6"><img src="assets/photos/g7.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="gallery__thumb" type="button" aria-label="صورة 7"><img src="assets/photos/g8.jpg" alt="" loading="lazy" decoding="async"></button>
         </div>
         <p class="strip__hint" id="album-hint"></p>
       </div>
@@ -632,10 +675,21 @@
     </div>
   </section>
 
+  <svg class="orn orn--sm" viewBox="0 0 110 12" aria-hidden="true">
+    <path d="M0 6h38"/><path d="M72 6h38"/>
+    <path d="M55 1.4c1.9 0 3.5 1.6 3.5 3.5 0 2.5-3.5 5.7-3.5 5.7s-3.5-3.2-3.5-5.7c0-1.9 1.6-3.5 3.5-3.5z"/>
+  </svg>
+
   <section class="vault" id="clips-vault">
     <button class="vault__cover reveal" id="clips-cover" aria-expanded="false" aria-controls="clips-body">
       <span class="vault__seal" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>
+        <svg class="bow" viewBox="0 0 120 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M58 29C47 15 25 12 21 24c-4 12 18 15 37 5"/>
+          <path d="M62 29c11-14 33-17 37-5 4 12-18 15-37 5"/>
+          <path d="M56 33c-2 8-7 13-15 17"/>
+          <path d="M64 33c2 8 7 13 15 17"/>
+          <circle cx="60" cy="29" r="4.2" fill="currentColor" stroke="none"/>
+        </svg>
       </span>
       <span class="vault__label" id="clips-cover-label">—</span>
       <span class="vault__meta">
@@ -667,6 +721,11 @@
   </section>
 
 
+  <svg class="orn orn--sm" viewBox="0 0 110 12" aria-hidden="true">
+    <path d="M0 6h38"/><path d="M72 6h38"/>
+    <path d="M55 1.4c1.9 0 3.5 1.6 3.5 3.5 0 2.5-3.5 5.7-3.5 5.7s-3.5-3.2-3.5-5.7c0-1.9 1.6-3.5 3.5-3.5z"/>
+  </svg>
+
   <section class="today">
     <h2 class="section-title reveal" id="today-title">—</h2>
     <div class="today__card reveal" data-delay="1">
@@ -677,6 +736,11 @@
       <p class="today__count" id="today-count"></p>
     </div>
   </section>
+
+  <svg class="orn orn--sm" viewBox="0 0 110 12" aria-hidden="true">
+    <path d="M0 6h38"/><path d="M72 6h38"/>
+    <path d="M55 1.4c1.9 0 3.5 1.6 3.5 3.5 0 2.5-3.5 5.7-3.5 5.7s-3.5-3.2-3.5-5.7c0-1.9 1.6-3.5 3.5-3.5z"/>
+  </svg>
 
   <section class="firstmeet">
     <h2 class="section-title reveal" id="firstmeet-title">—</h2>
@@ -720,7 +784,16 @@ var COPY = {
     cover: 'صورنا',
     count: '٧',
     hint: 'دوس تفتح',
-    stripHint: 'اسحب بالراحة… فيه تاني'
+    stripHint: 'دوس على الصورة… كل واحدة ليها حكايتها',
+    captions: [
+      'إيدك في إيدي، وأنا مش محتاج حاجة تانية.',
+      'الحتة اللي قعدنا فيها ساعتين ومحسّيناش.',
+      'قربتي كده… وقلبي عمل حاجة غريبة.',
+      'حتى وإحنا ساكتين، إيدك بتقول لي كل حاجة.',
+      'الليلة دي ضحكتِ فيها ضحكة هفضل فاكرها.',
+      'الخاتم اللي في إيدك ده وعد، وأنا مش هنساه.',
+      'يومها الشمس كانت حلوة… وإنتِ أحلى.'
+    ]
   },
   clips: {
     cover: 'لحظاتنا',
@@ -756,7 +829,13 @@ var COPY = {
       '١٢/١٢… مش تاريخ مهم لحد، بس أنا هفضل فاكره.',
       'نفسي كل يوم يبقى فيه حاجة صغيرة تفرحك، وأكون أنا اللي عملتها.',
       'لو حد سألني أحلى حاجة حصلتلي النهارده، هقول اسمك وبس.',
-      'وبعدين… بحبك، وخلاص.'
+      'وبعدين… بحبك، وخلاص.',
+      'فيه ناس بتيجي تكمّل حياتنا… إنتِ جيتي تخلّيها أحلى.',
+      'بحب فيكي إنك بتفهميني قبل ما أتكلم.',
+      'كل ما أفتكر إننا هنبقى مع بعض، أبتسم لوحدي في الشارع.',
+      'إنتِ البيت اللي بحس فيه بالأمان، مش بس اللي بحبه.',
+      'لو أعرف أرسم كنت رسمتك… بس هعمل حاجة أحسن، هفضل أحبك.',
+      'خلصت الـ١٢ رسالة… بس الكلام معاكي مش بيخلص.'
     ]
   },
   firstMeet: {
@@ -894,6 +973,8 @@ var COPY = {
   var finalEl = document.getElementById('final');
   var openCount = 0;
 
+  var BOW_SMALL = '<svg viewBox="0 0 120 58" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M58 29C47 15 25 12 21 24c-4 12 18 15 37 5"/><path d="M62 29c11-14 33-17 37-5 4 12-18 15-37 5"/><path d="M56 33c-2 8-7 13-15 17"/><path d="M64 33c2 8 7 13 15 17"/><circle cx="60" cy="29" r="4.2" fill="currentColor" stroke="none"/></svg>';
+
   COPY.boxes.forEach(function (msg, index) {
     var b = document.createElement('button');
     b.className = 'box reveal';
@@ -901,8 +982,9 @@ var COPY = {
     b.innerHTML =
       '<span class="box__inner">' +
         '<span class="box__face box__front">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M12 20.4c-1.4-1-8.2-5.6-8.2-10.1 0-2.6 2-4.6 4.5-4.6 1.6 0 3 .9 3.7 2.2.7-1.3 2.1-2.2 3.7-2.2 2.5 0 4.5 2 4.5 4.6 0 4.5-6.8 9.1-8.2 10.1z"/></svg>' +
-          '<span>افتحني</span>' +
+          '<span class="box__ribbon" aria-hidden="true"></span>' +
+          '<span class="box__bow" aria-hidden="true">' + BOW_SMALL + '</span>' +
+          '<span class="box__label">افتحني</span>' +
         '</span>' +
         '<span class="box__face box__back">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>' +
@@ -1114,16 +1196,46 @@ var COPY = {
     }
     function chime() { tone(784, 0.5, 0.045); setTimeout(function () { tone(1175, 0.6, 0.035); }, 130); }
     if (sndBtn) {
+      var songEl = document.getElementById('song');
+      var userMuted = false;
+
+      function startSong() {
+        if (!songEl || userMuted) return;
+        try {
+          songEl.volume = 0.45;
+          songEl.loop = true;
+          var pr = songEl.play();
+          if (pr && pr.catch) pr.catch(function () {});
+          soundOn = true;
+          sndBtn.setAttribute('aria-pressed', 'true');
+        } catch (e) {}
+      }
+
+      /* أول لمسة في الصفحة — غلاف الرسالة أو أي حتة — بتشغّل اللحن */
+      if (songEl) {
+        var kick = function () {
+          document.removeEventListener('pointerdown', kick, true);
+          document.removeEventListener('click', kick, true);
+          document.removeEventListener('touchstart', kick, true);
+          startSong();
+        };
+        document.addEventListener('pointerdown', kick, true);
+        document.addEventListener('click', kick, true);
+        document.addEventListener('touchstart', kick, { capture: true, passive: true });
+        if (document.readyState === 'complete') {
+          setTimeout(startSong, 60);
+        } else {
+          window.addEventListener('load', function () { setTimeout(startSong, 60); });
+        }
+      }
+
       sndBtn.addEventListener('click', function () {
         soundOn = !soundOn;
         sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-        var song = document.getElementById('song');
-        if (song) {
+        if (songEl) {
           try {
-            song.volume = 0.45;
-            song.loop = true;
-            if (soundOn) { var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); }
-            else { song.pause(); }
+            if (soundOn) { userMuted = false; startSong(); }
+            else { userMuted = true; songEl.pause(); }
           } catch (e) {}
           return;
         }
@@ -1392,11 +1504,32 @@ var COPY = {
         btns[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
       }
       fit();
+      if (cap) { cap.classList.remove('is-on'); paintCap(); }
     }
-    btns.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+    var cap = document.getElementById('album-cap');
+    var caps = (COPY.album && COPY.album.captions) || [];
+    function paintCap() {
+      if (!cap) return;
+      cap.textContent = caps[i] || '';
+    }
+    function openCap() {
+      paintCap();
+      if (cap) cap.classList.add('is-on');
+    }
+    function toggleCap() {
+      if (!cap) return;
+      if (cap.classList.contains('is-on')) { cap.classList.remove('is-on'); }
+      else { openCap(); }
+    }
+    btns.forEach(function (b, k) {
+      b.addEventListener('click', function () { show(k); openCap(); });
+    });
+    if (cap) {
+      cap.addEventListener('click', function (e) { e.stopPropagation(); cap.classList.remove('is-on'); });
+    }
     imgs.forEach(function (im) { if (im.complete) fit(); else im.addEventListener('load', fit); });
 
-    var sx = 0, sy = 0, tracking = false;
+    var sx = 0, sy = 0, tracking = false, swiped = false;
     stage.addEventListener('touchstart', function (e) {
       if (!e.touches.length) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
@@ -1406,8 +1539,12 @@ var COPY = {
       tracking = false;
       var t = e.changedTouches[0];
       var dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { swiped = true; show(i + (dx < 0 ? 1 : -1)); }
     }, { passive: true });
+    stage.addEventListener('click', function () {
+      if (swiped) { swiped = false; return; }
+      toggleCap();
+    });
     stage.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') show(i + 1);
       if (e.key === 'ArrowRight') show(i - 1);
