@@ -454,6 +454,35 @@
   .today__count{margin:12px 0 0;font-family:var(--text);font-size:11.5px;color:var(--ink-2);letter-spacing:.05em}
   .today__count b{color:var(--rose-deep);font-weight:600}
 
+
+  /* ===== الأغلفة المقفولة ===== */
+  .vault{padding:clamp(26px,5.5vh,44px) var(--pad) 0}
+  .vault__cover{
+    display:block;width:100%;max-width:420px;margin:0 auto;padding:clamp(22px,6vw,30px) 22px;
+    background:linear-gradient(180deg,var(--paper-2),rgba(247,242,234,.9));
+    border:1px solid rgba(201,168,106,.6);border-radius:18px;cursor:pointer;text-align:center;
+    box-shadow:0 30px 60px -46px rgba(47,33,38,.75);
+    transition:transform .5s var(--ease),box-shadow .5s var(--ease),opacity .5s var(--ease);
+  }
+  .vault__cover:hover{transform:translateY(-2px);box-shadow:0 34px 64px -44px rgba(47,33,38,.8)}
+  .vault__cover:active{transform:scale(.985)}
+  .vault__seal{display:block;width:34px;height:34px;margin:0 auto 12px;color:var(--rose)}
+  .vault__seal svg{width:100%;height:100%}
+  .vault__label{
+    display:block;font-family:var(--display);font-size:clamp(23px,6.4vw,29px);color:var(--ink);line-height:1.3;
+  }
+  .vault__meta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}
+  .vault__count{
+    font-family:var(--display);font-size:15px;color:var(--rose-deep);
+    border:1px solid rgba(180,112,122,.45);border-radius:999px;padding:1px 11px;
+  }
+  .vault__hint{font-family:var(--text);font-size:12px;color:var(--ink-2);letter-spacing:.05em}
+  .vault__wrap{display:grid;grid-template-rows:0fr;opacity:0;overflow:hidden;transition:grid-template-rows .75s var(--ease),opacity .55s var(--ease)}
+  .vault__inner{overflow:hidden;min-height:0}
+  .vault.is-open .vault__wrap{grid-template-rows:1fr;opacity:1}
+  .vault.is-open .vault__cover{opacity:.5;transform:scale(.98);pointer-events:none;box-shadow:none}
+  @media (prefers-reduced-motion:reduce){ .vault__wrap{transition:none} }
+
   @media (min-width:760px){
     body{font-size:17px}
     .hero__names{font-size:clamp(56px,6vw,76px)}
@@ -529,9 +558,19 @@
 
   <p class="secret-line" id="secret-line" aria-live="polite"></p>
 
-  <section class="album">
-    <h2 class="section-title reveal" id="album-title">—</h2>
-    <p class="section-sub reveal" data-delay="1" id="album-sub"></p>
+  <section class="vault" id="album-vault">
+    <button class="vault__cover reveal" id="album-cover" aria-expanded="false" aria-controls="album-body">
+      <span class="vault__seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>
+      </span>
+      <span class="vault__label" id="album-cover-label">—</span>
+      <span class="vault__meta">
+        <span class="vault__count" id="album-cover-count"></span>
+        <span class="vault__hint" id="album-cover-hint">—</span>
+      </span>
+    </button>
+    <div class="vault__wrap" id="album-body">
+      <div class="vault__inner">
     <div class="strip">
       <div class="strip__track" id="album-track" tabindex="0" aria-label="صورنا">
         <figure><img src="assets/photos/g2.jpg" width="800" height="1000" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
@@ -544,11 +583,23 @@
       </div>
     </div>
     <p class="strip__hint" id="album-hint"></p>
+      </div>
+    </div>
   </section>
 
-  <section class="clips">
-    <h2 class="section-title reveal" id="clips-title">—</h2>
-    <p class="section-sub reveal" data-delay="1" id="clips-sub"></p>
+  <section class="vault" id="clips-vault">
+    <button class="vault__cover reveal" id="clips-cover" aria-expanded="false" aria-controls="clips-body">
+      <span class="vault__seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>
+      </span>
+      <span class="vault__label" id="clips-cover-label">—</span>
+      <span class="vault__meta">
+        <span class="vault__count" id="clips-cover-count"></span>
+        <span class="vault__hint" id="clips-cover-hint">—</span>
+      </span>
+    </button>
+    <div class="vault__wrap" id="clips-body">
+      <div class="vault__inner">
     <div class="strip">
       <div class="strip__track" id="clips-track">
         <figure class="clip">
@@ -566,6 +617,8 @@
       </div>
     </div>
     <p class="strip__hint" id="clips-hint"></p>
+      </div>
+    </div>
   </section>
 
 
@@ -617,14 +670,16 @@ var COPY = {
   names: ['مريم', 'مصطفى'],
   eyebrow: 'حكايتنا',
   album: {
-    title: 'صورنا',
-    sub: 'كل صورة من دول وراها يوم كامل',
-    hint: 'اسحب بالراحة… فيه تاني'
+    cover: 'صورنا',
+    count: '٧',
+    hint: 'دوس تفتح',
+    stripHint: 'اسحب بالراحة… فيه تاني'
   },
   clips: {
-    title: 'لحظاتنا',
-    sub: 'كام فيديو صغير من أيامنا',
-    hint: 'دوس على أي واحد يشغل'
+    cover: 'لحظاتنا',
+    count: '٣',
+    hint: 'دوس تشغّل',
+    stripHint: 'دوس على أي واحد يشغل'
   },
   toasts: [
     'انتِ أحلى مرة.',
@@ -876,12 +931,14 @@ var COPY = {
   /* ---------- نصوص الأقسام الجديدة ---------- */
   (function () {
     var set = function (id, val) { var el = document.getElementById(id); if (el && val) el.textContent = val; };
-    set('album-title', COPY.album.title);
-    set('album-sub', COPY.album.sub);
-    set('album-hint', COPY.album.hint);
-    set('clips-title', COPY.clips.title);
-    set('clips-sub', COPY.clips.sub);
-    set('clips-hint', COPY.clips.hint);
+    set('album-cover-label', COPY.album.cover);
+    set('album-cover-count', COPY.album.count);
+    set('album-cover-hint', COPY.album.hint);
+    set('album-hint', COPY.album.stripHint);
+    set('clips-cover-label', COPY.clips.cover);
+    set('clips-cover-count', COPY.clips.count);
+    set('clips-cover-hint', COPY.clips.hint);
+    set('clips-hint', COPY.clips.stripHint);
     set('firstmeet-title', COPY.firstMeet.title);
     set('firstmeet-line', COPY.firstMeet.line);
   })();
@@ -900,7 +957,8 @@ var COPY = {
       track.addEventListener(ev, stop, { passive: true });
     });
     setInterval(function () {
-      if (paused || document.hidden) return;
+      var vault = track.closest('.vault');
+      if (paused || document.hidden || (vault && !vault.classList.contains('is-open'))) return;
       var fig = track.querySelector('figure');
       if (!fig) return;
       var gap = 12;
@@ -986,6 +1044,7 @@ var COPY = {
     }
 
     window.__glow = glow;
+    window.__chime = chime;
     /* صوت هادي — مقفول افتراضيًا */
     var soundOn = false, ctx = null;
     var sndBtn = document.getElementById('snd');
@@ -1225,6 +1284,28 @@ var COPY = {
         if (typeof window.__burst === 'function') window.__burst(r2.left + r2.width / 2, r2.top + 20, 7, 160);
         if (typeof window.__glow === 'function') window.__glow(600);
       }, 320);
+    });
+  })();
+
+  /* ---------- افتح الغلاف ---------- */
+  (function () {
+    [].slice.call(document.querySelectorAll('.vault')).forEach(function (vault) {
+      var cover = vault.querySelector('.vault__cover');
+      if (!cover) return;
+      cover.addEventListener('click', function () {
+        if (vault.classList.contains('is-open')) return;
+        vault.classList.add('is-open');
+        cover.setAttribute('aria-expanded', 'true');
+        var r = cover.getBoundingClientRect();
+        if (typeof window.__burst === 'function') window.__burst(r.left + r.width / 2, r.top + r.height / 2, 16, 280);
+        if (typeof window.__glow === 'function') window.__glow(900);
+        if (typeof window.__chime === 'function') window.__chime();
+        var inner = vault.querySelector('.vault__inner');
+        if (inner) setTimeout(function () {
+          var top = inner.getBoundingClientRect().top + window.scrollY - 70;
+          window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+        }, 420);
+      });
     });
   })();
 })();
