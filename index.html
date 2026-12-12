@@ -15,7 +15,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b4707a' d='M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/amiri-400-ar.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+document.documentElement.classList.add('js');
+try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+</script>
 <style>
   @font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;
     src:url('assets/fonts/amiri-400-ar.woff2') format('woff2');
@@ -702,15 +705,15 @@
     <div class="strip">
       <div class="strip__track" id="clips-track">
         <figure class="clip">
-          <video src="assets/video/c1.mp4" poster="assets/video/c1.jpg" width="576" height="1024" muted loop playsinline preload="none" aria-label="لحظة من أيامنا"></video>
+          <video src="assets/video/c1.mp4" poster="assets/video/c1.jpg" width="576" height="1024" loop playsinline preload="none" aria-label="لحظة من أيامنا"></video>
           <span class="clip__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M10 8.6l5.4 3.4L10 15.4z" fill="currentColor" stroke="none"/></svg></span>
         </figure>
         <figure class="clip">
-          <video src="assets/video/c2.mp4" poster="assets/video/c2.jpg" width="576" height="1024" muted loop playsinline preload="none" aria-label="لحظة من أيامنا"></video>
+          <video src="assets/video/c2.mp4" poster="assets/video/c2.jpg" width="576" height="1024" loop playsinline preload="none" aria-label="لحظة من أيامنا"></video>
           <span class="clip__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M10 8.6l5.4 3.4L10 15.4z" fill="currentColor" stroke="none"/></svg></span>
         </figure>
         <figure class="clip">
-          <video src="assets/video/c3.mp4" poster="assets/video/c3.jpg" width="576" height="1024" muted loop playsinline preload="none" aria-label="لحظة من أيامنا"></video>
+          <video src="assets/video/c3.mp4" poster="assets/video/c3.jpg" width="576" height="1024" loop playsinline preload="none" aria-label="لحظة من أيامنا"></video>
           <span class="clip__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><path d="M10 8.6l5.4 3.4L10 15.4z" fill="currentColor" stroke="none"/></svg></span>
         </figure>
       </div>
@@ -754,7 +757,7 @@
     <p class="final__lock" id="final-lock"></p>
     <div class="final__inner reveal">
       <figure class="final__clip">
-        <video src="assets/video/reveal.mp4" poster="assets/video/reveal.jpg" width="478" height="850" muted loop playsinline preload="none" aria-label="مريم ومصطفى"></video>
+        <video src="assets/video/reveal.mp4" poster="assets/video/reveal.jpg" width="478" height="850" loop playsinline preload="none" aria-label="مريم ومصطفى"></video>
       </figure>
       <figure class="final__photo">
         <img src="assets/photos/photo-3.jpg" width="900" height="1125" alt="مريم ومصطفى" loading="lazy" decoding="async">
@@ -777,6 +780,19 @@
 /* ============================================================
    الكلام كله هنا — غيّر من المكان ده وبس
    ============================================================ */
+(function () {
+  function toTop() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+    try { document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {}
+  }
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  toTop();
+  window.addEventListener('load', toTop);
+  window.addEventListener('pageshow', function (e) { toTop(); if (e.persisted) setTimeout(toTop, 0); });
+  window.addEventListener('beforeunload', function () { try { window.scrollTo(0, 0); } catch (e) {} });
+})();
+
 var COPY = {
   names: ['مريم', 'مصطفى'],
   eyebrow: 'حكايتنا',
@@ -1112,7 +1128,7 @@ var COPY = {
     var play = function (clip) {
       var v = clip.querySelector('video');
       if (!v) return;
-      v.muted = true;
+      v.muted = false;
       var pr = v.play();
       if (pr && pr.catch) pr.catch(function () {});
     };
@@ -1125,21 +1141,20 @@ var COPY = {
         if (v.paused) { play(clip); } else { v.pause(); }
       });
     });
-    if ('IntersectionObserver' in window) {
-      var vio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          var v = entry.target.querySelector('video');
-          if (!v) return;
-          if (entry.isIntersecting) {
-            if (v.preload === 'none') v.preload = 'auto';
-            play(entry.target);
-          } else if (!v.paused) {
-            v.pause();
-          }
+    /* الصوت مش مكتوم: التاب هيشغّل الفيديو بصوته، وواحد بس في نفس الوقت */
+    clips.forEach(function (clip) {
+      var v = clip.querySelector('video');
+      if (!v) return;
+      v.muted = false;
+      v.volume = 1;
+      clip.addEventListener('click', function () {
+        if (typeof window.__hydrateVideo === 'function') window.__hydrateVideo(v);
+        clips.forEach(function (other) {
+          var ov = other.querySelector('video');
+          if (ov && ov !== v && !ov.paused) ov.pause();
         });
-      }, { threshold: 0.55 });
-      clips.forEach(function (c) { vio.observe(c); });
-    }
+      }, true);
+    });
   })();
 
   /* ---------- بهجة: بتلات، توهّج، مفاجآت، صوت ---------- */
