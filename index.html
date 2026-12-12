@@ -715,6 +715,18 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   window.addEventListener('load', toTop);
   window.addEventListener('pageshow', function (e) { toTop(); if (e.persisted) setTimeout(toTop, 0); });
   window.addEventListener('beforeunload', function () { try { window.scrollTo(0, 0); } catch (e) {} });
+
+  /* لو حصل أي لمسة من المستخدم، بلاش نرجّعه لفوق تاني */
+  var touched = false;
+  ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { touched = true; }, { passive: true, once: true });
+  });
+  function settle() {
+    if (!touched && window.scrollY < 60) toTop();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(settle, 0); });
+  setTimeout(settle, 300);
+  setTimeout(settle, 1200);
 })();
 
 var COPY = {
