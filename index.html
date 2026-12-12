@@ -98,64 +98,6 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   }
 
   /* ===== الغلاف ===== */
-  .gate{
-    position:fixed;inset:0;z-index:50;
-    display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(120% 80% at 50% 12%,#4a3339 0%,var(--plum) 58%,#241a1e 100%);
-    transition:opacity 1s var(--ease),visibility 1s;
-  }
-  .gate.is-open{opacity:0;visibility:hidden}
-  .gate__inner{display:flex;flex-direction:column;align-items:center;gap:clamp(18px,4vh,30px);padding:24px;text-align:center}
-  .gate__names{
-    font-family:var(--display);font-size:clamp(22px,6.4vw,28px);color:#f3e4d8;margin:0;
-    letter-spacing:0;
-  }
-  .gate__names span{color:var(--gold);font-size:.8em;display:inline-block;margin:0 6px}
-  .gate__hint{
-    font-family:var(--text);font-size:12.5px;color:#c8aeb0;margin:0;
-    animation:breathe 2.6s var(--ease) infinite;
-  }
-  @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
-
-  .gate__inner::before{
-    content:"";position:absolute;width:min(120vw,560px);height:min(120vw,560px);
-    border-radius:50%;pointer-events:none;
-    background:radial-gradient(circle,rgba(201,168,106,.16) 0%,rgba(201,168,106,0) 62%);
-  }
-  .gate__inner{position:relative}
-  .env{
-    position:relative;width:min(66vw,240px);aspect-ratio:3/2;display:block;
-    filter:drop-shadow(0 26px 40px rgba(0,0,0,.42));
-    animation:float 5s ease-in-out infinite;
-  }
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  .env__body{
-    position:absolute;inset:0;border-radius:6px;
-    background:linear-gradient(160deg,#f6e7dd,#e9cfc9 55%,#ddb9b6);
-  }
-  .env__body::after{
-    content:"";position:absolute;inset:0;border-radius:6px;
-    background:linear-gradient(45deg,transparent 48%,rgba(143,79,90,.14) 50%,transparent 52%),
-               linear-gradient(-45deg,transparent 48%,rgba(143,79,90,.14) 50%,transparent 52%);
-  }
-  .env__flap{
-    position:absolute;inset-inline:0;top:0;height:62%;
-    background:linear-gradient(170deg,#fbf1ea,#ecd6cf);
-    clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:top center;transition:transform .9s var(--ease);
-    border-radius:6px 6px 0 0;
-  }
-  .env__seal{
-    position:absolute;left:50%;top:52%;width:46px;height:46px;margin:-23px 0 0 -23px;
-    border-radius:50%;background:radial-gradient(circle at 35% 30%,#c98a92,#8f4f5a 70%);
-    display:flex;align-items:center;justify-content:center;color:#f7e8e4;
-    box-shadow:0 4px 10px rgba(60,20,25,.4),inset 0 0 0 2px rgba(255,255,255,.18);
-    transition:transform .5s var(--ease),opacity .5s;
-  }
-  .env__seal svg{width:18px;height:18px}
-  .gate.is-open .env__flap{transform:rotateX(-170deg)}
-  .gate.is-open .env__seal{transform:scale(.4) rotate(-25deg);opacity:0}
-  .gate.is-open .env{animation:none;transform:scale(1.06);transition:transform 1s var(--ease)}
 
   /* ===== الصفحة ===== */
   main{position:relative;z-index:1}
@@ -517,10 +459,6 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   @media (prefers-reduced-motion:reduce){ .gallery__img{transition:none} }
 
 
-  .credits{
-    margin:14px 0 0;font-family:var(--text);font-size:10.5px;letter-spacing:.06em;
-    color:var(--ink-2);opacity:.7;
-  }
 
 
   .gallery__cap{
@@ -571,7 +509,7 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   }
 </style>
 </head>
-<body class="is-locked">
+<body>
 <div class="grain" aria-hidden="true"></div>
 <div class="drift" id="drift" aria-hidden="true"></div>
 <div class="bloom" id="bloom" aria-hidden="true"></div>
@@ -579,19 +517,6 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z"/><path d="M16 9.4a3.6 3.6 0 0 1 0 5.2"/><path d="M18.6 7a7 7 0 0 1 0 10"/></svg>
 </button>
 
-<div class="gate" id="gate">
-  <div class="gate__inner">
-    <p class="gate__names" id="gate-names">—</p>
-    <button class="env" id="open-btn" aria-label="افتح الرسالة">
-      <span class="env__body"></span>
-      <span class="env__flap"></span>
-      <span class="env__seal">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>
-      </span>
-    </button>
-    <p class="gate__hint">دوس على القلب</p>
-  </div>
-</div>
 
 <main>
   <section class="hero">
@@ -769,7 +694,6 @@ try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; 
 
   <footer>
     <p id="footer"></p>
-    <p class="credits" id="credits"></p>
   </footer>
   <audio id="song" loop preload="none" src="assets/audio/theme.mp3"></audio>
 </main>
@@ -831,7 +755,6 @@ var COPY = {
     catch: 'لقطت {n} من ٥ قلوب',
     catchDone: 'لقطتيهم كلهم… وأنا لقطتك من زمان.'
   },
-  credits: 'اللحن من صنع مصطفى ومساعدته · ٢٠٢٦',
   today: {
     title: 'النهارده',
     date: '١٢ / ١٢',
@@ -889,8 +812,8 @@ var COPY = {
   function num(n) { return fmt ? fmt.format(n) : String(n); }
 
   /* ---------- النصوص ---------- */
-  document.getElementById('gate-names').innerHTML =
-    COPY.names[0] + '<span>♥</span>' + COPY.names[1];
+  var gateNames = document.getElementById('gate-names');
+  if (gateNames) gateNames.innerHTML = COPY.names[0] + '<span>♥</span>' + COPY.names[1];
   document.getElementById('hero-eyebrow').textContent = COPY.eyebrow;
   document.getElementById('hero-names').innerHTML =
     COPY.names[0] + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.7-9.4-9A5.3 5.3 0 0 1 12 6.3 5.3 5.3 0 0 1 21.4 12c-1.9 4.3-9.4 9-9.4 9z"/></svg>' + COPY.names[1];
@@ -956,23 +879,8 @@ var COPY = {
     }
   }
 
-  /* ---------- الغلاف ---------- */
-  var gate = document.getElementById('gate');
-  var opened = false;
-  function openGate() {
-    if (opened) return;
-    opened = true;
-    gate.classList.add('is-open');
-    document.body.classList.remove('is-locked');
-    var r = gate.querySelector('.env').getBoundingClientRect();
-    popHearts(r.left + r.width / 2, r.top + r.height / 2, 16);
-    setTimeout(function () { gate.style.display = 'none'; }, 1100);
-    revealAll();
-  }
-  document.getElementById('open-btn').addEventListener('click', openGate);
-  document.addEventListener('keydown', function (e) {
-    if (!opened && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openGate(); }
-  });
+  /* ---------- الصفحة بتفتح على الصورة على طول ---------- */
+  var opened = true;
 
   /* ---------- دوس في أي حتة = قلوب ---------- */
   var tapHint = document.getElementById('tap-hint');
@@ -1053,6 +961,7 @@ var COPY = {
     if (!io) { items.forEach(function (el) { el.classList.add('is-in'); }); }
     else { items.forEach(function (el) { io.observe(el); }); }
   }
+  revealAll();
 
   /* ---------- بارالاكس خفيف للصور ---------- */
   if (!reduce) {
@@ -1087,7 +996,6 @@ var COPY = {
     set('clips-hint', COPY.clips.stripHint);
     set('firstmeet-title', COPY.firstMeet.title);
     set('firstmeet-line', COPY.firstMeet.line);
-    set('credits', COPY.credits);
   })();
 
   /* ---------- حركة هادية لشريط الصور ---------- */
