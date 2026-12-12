@@ -483,6 +483,42 @@
   .vault.is-open .vault__cover{opacity:.5;transform:scale(.98);pointer-events:none;box-shadow:none}
   @media (prefers-reduced-motion:reduce){ .vault__wrap{transition:none} }
 
+
+  /* ===== جاليري جوه الغلاف ===== */
+  .gallery{padding-top:clamp(16px,3vh,22px)}
+  .gallery__stage{
+    position:relative;width:100%;max-width:420px;margin:0 auto;aspect-ratio:4/5;
+    border-radius:14px;overflow:hidden;border:1px solid rgba(201,168,106,.55);
+    background:var(--paper-2);box-shadow:0 26px 54px -42px rgba(47,33,38,.75);
+    touch-action:pan-y;
+  }
+  .gallery__stage.is-wide{aspect-ratio:16/10}
+  .gallery__img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+    transition:opacity .65s var(--ease);will-change:opacity;
+  }
+  .gallery__img.is-on{opacity:1}
+  .gallery__thumbs{
+    display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+    padding:12px 2px 4px;max-width:420px;margin:0 auto;
+  }
+  .gallery__thumbs::-webkit-scrollbar{display:none}
+  .gallery__thumb{
+    flex:0 0 auto;width:54px;height:68px;padding:0;border:0;border-radius:8px;overflow:hidden;
+    cursor:pointer;background:var(--paper-2);opacity:.62;
+    outline:1px solid rgba(201,168,106,.4);outline-offset:-1px;
+    transition:opacity .35s var(--ease),outline-color .35s var(--ease),transform .35s var(--ease);
+  }
+  .gallery__thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .gallery__thumb.is-active{opacity:1;outline-color:rgba(180,112,122,.9);transform:translateY(-2px)}
+  @media (prefers-reduced-motion:reduce){ .gallery__img{transition:none} }
+
+
+  .credits{
+    margin:14px 0 0;font-family:var(--text);font-size:10.5px;letter-spacing:.06em;
+    color:var(--ink-2);opacity:.7;
+  }
+
   @media (min-width:760px){
     body{font-size:17px}
     .hero__names{font-size:clamp(56px,6vw,76px)}
@@ -571,18 +607,27 @@
     </button>
     <div class="vault__wrap" id="album-body">
       <div class="vault__inner">
-    <div class="strip">
-      <div class="strip__track" id="album-track" tabindex="0" aria-label="صورنا">
-        <figure><img src="assets/photos/g2.jpg" width="800" height="1000" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
-        <figure><img src="assets/photos/g3.jpg" width="800" height="1000" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
-        <figure><img src="assets/photos/g4.jpg" width="800" height="1000" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
-        <figure><img src="assets/photos/g5.jpg" width="800" height="1000" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
-        <figure><img src="assets/photos/g6.jpg" width="800" height="1000" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
-        <figure><img src="assets/photos/g7.jpg" width="800" height="1000" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
-        <figure><img src="assets/photos/g8.jpg" width="1000" height="562" alt="مريم ومصطفى" loading="lazy" decoding="async"></figure>
+      <div class="gallery" id="album-gallery">
+        <div class="gallery__stage" id="album-stage" tabindex="0" aria-label="صورنا">
+        <img class="gallery__img is-on" src="assets/photos/g2.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+        <img class="gallery__img" src="assets/photos/g3.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+        <img class="gallery__img" src="assets/photos/g4.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+        <img class="gallery__img" src="assets/photos/g5.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+        <img class="gallery__img" src="assets/photos/g6.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+        <img class="gallery__img" src="assets/photos/g7.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+        <img class="gallery__img" src="assets/photos/g8.jpg" alt="مريم ومصطفى" loading="lazy" decoding="async">
+        </div>
+        <div class="gallery__thumbs" id="album-thumbs">
+          <button class="gallery__thumb is-active" type="button" aria-label="صورة 1"><img src="assets/photos/g2.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button class="gallery__thumb" type="button" aria-label="صورة 2"><img src="assets/photos/g3.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button class="gallery__thumb" type="button" aria-label="صورة 3"><img src="assets/photos/g4.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button class="gallery__thumb" type="button" aria-label="صورة 4"><img src="assets/photos/g5.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button class="gallery__thumb" type="button" aria-label="صورة 5"><img src="assets/photos/g6.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button class="gallery__thumb" type="button" aria-label="صورة 6"><img src="assets/photos/g7.jpg" alt="" loading="lazy" decoding="async"></button>
+          <button class="gallery__thumb" type="button" aria-label="صورة 7"><img src="assets/photos/g8.jpg" alt="" loading="lazy" decoding="async"></button>
+        </div>
+        <p class="strip__hint" id="album-hint"></p>
       </div>
-    </div>
-    <p class="strip__hint" id="album-hint"></p>
       </div>
     </div>
   </section>
@@ -657,7 +702,9 @@
 
   <footer>
     <p id="footer"></p>
+    <p class="credits" id="credits"></p>
   </footer>
+  <audio id="song" loop preload="none" src="assets/audio/theme.mp3"></audio>
 </main>
 
 <noscript><style>.gate{display:none}body.is-locked{overflow:auto}</style></noscript>
@@ -695,6 +742,7 @@ var COPY = {
     catch: 'لقطت {n} من ٥ قلوب',
     catchDone: 'لقطتيهم كلهم… وأنا لقطتك من زمان.'
   },
+  credits: 'اللحن من صنع مصطفى ومساعدته · ٢٠٢٦',
   today: {
     title: 'النهارده',
     date: '١٢ / ١٢',
@@ -941,6 +989,7 @@ var COPY = {
     set('clips-hint', COPY.clips.stripHint);
     set('firstmeet-title', COPY.firstMeet.title);
     set('firstmeet-line', COPY.firstMeet.line);
+    set('credits', COPY.credits);
   })();
 
   /* ---------- حركة هادية لشريط الصور ---------- */
@@ -1068,6 +1117,16 @@ var COPY = {
       sndBtn.addEventListener('click', function () {
         soundOn = !soundOn;
         sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+        var song = document.getElementById('song');
+        if (song) {
+          try {
+            song.volume = 0.45;
+            song.loop = true;
+            if (soundOn) { var pr = song.play(); if (pr && pr.catch) pr.catch(function () {}); }
+            else { song.pause(); }
+          } catch (e) {}
+          return;
+        }
         if (soundOn) chime();
       });
     }
@@ -1307,6 +1366,53 @@ var COPY = {
         }, 420);
       });
     });
+  })();
+
+  /* ---------- الجاليري: صورة كبيرة + مصغرات + سحب ---------- */
+  (function () {
+    var stage = document.getElementById('album-stage');
+    var thumbs = document.getElementById('album-thumbs');
+    if (!stage || !thumbs) return;
+    var imgs = [].slice.call(stage.querySelectorAll('.gallery__img'));
+    var btns = [].slice.call(thumbs.querySelectorAll('.gallery__thumb'));
+    if (!imgs.length) return;
+    var i = 0;
+
+    function fit() {
+      var im = imgs[i];
+      if (!im) return;
+      var wide = im.naturalWidth && im.naturalHeight && im.naturalWidth > im.naturalHeight;
+      stage.classList.toggle('is-wide', !!wide);
+    }
+    function show(n) {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach(function (im, k) { im.classList.toggle('is-on', k === i); });
+      btns.forEach(function (b, k) { b.classList.toggle('is-active', k === i); });
+      if (btns[i] && btns[i].scrollIntoView) {
+        btns[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      fit();
+    }
+    btns.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+    imgs.forEach(function (im) { if (im.complete) fit(); else im.addEventListener('load', fit); });
+
+    var sx = 0, sy = 0, tracking = false;
+    stage.addEventListener('touchstart', function (e) {
+      if (!e.touches.length) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!tracking) return;
+      tracking = false;
+      var t = e.changedTouches[0];
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') show(i + 1);
+      if (e.key === 'ArrowRight') show(i - 1);
+    });
+    show(0);
   })();
 })();
 </script>
